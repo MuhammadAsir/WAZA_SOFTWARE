@@ -1,0 +1,31 @@
+/* WAZA storefront design tokens. Concept: raw-silk ivory, lamp-black, madder red and turmeric thread. */
+.sf { --paper:#F1EBDD; --paper2:#E8E0CE; --lamp:#16130F; --ink:#2B2620; --mute:#6B6256; --madder:#A32A1F; --turmeric:#D9A31C; --line:rgba(22,19,15,.16);
+  background: var(--paper); color: var(--ink); font-family: 'Inter Variable','Noto Sans Bengali',system-ui,sans-serif; min-height: 100%; }
+.sf *:focus-visible { outline: 2px solid var(--madder); outline-offset: 3px; }
+.sf h1,.sf h2,.sf h3,.sf .display { font-family: 'Fraunces Variable', Georgia, serif; font-weight: 500; letter-spacing: -0.015em; line-height: 1.05; color: var(--lamp); }
+.sf .eyebrow { font-size: .72rem; letter-spacing: .22em; text-transform: uppercase; color: var(--mute); font-weight: 600; }
+.sf-btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; min-height:48px; padding:0 1.6rem; font-size:.82rem; letter-spacing:.14em; text-transform:uppercase; font-weight:600; border:1px solid var(--lamp); transition: background .2s, color .2s, transform .2s; cursor:pointer; }
+.sf-btn:disabled { opacity:.45; cursor:not-allowed; }
+.sf-btn-dark { background: var(--lamp); color: var(--paper); } .sf-btn-dark:hover:not(:disabled) { background: var(--madder); border-color: var(--madder); }
+.sf-btn-line { background: transparent; color: var(--lamp); } .sf-btn-line:hover:not(:disabled) { background: var(--lamp); color: var(--paper); }
+.sf-btn-light { background: var(--paper); color: var(--lamp); border-color: var(--paper); } .sf-btn-light:hover:not(:disabled) { background: var(--turmeric); border-color: var(--turmeric); }
+.sf-input { width:100%; min-height:48px; padding:0 .9rem; background: rgba(255,255,255,.55); border:1px solid var(--line); font-size:1rem; color:var(--lamp); border-radius:0; }
+.sf-input:focus { border-color: var(--lamp); background:#fff; }
+textarea.sf-input { padding:.7rem .9rem; min-height:90px; }
+.sf-label { display:block; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; font-weight:600; color:var(--mute); margin-bottom:.35rem; }
+.sf-link { background-image: linear-gradient(currentColor,currentColor); background-size:100% 1px; background-position:0 100%; background-repeat:no-repeat; transition: background-size .25s; }
+.sf-link:hover { background-size: 0 1px; }
+.sf-rule { border-color: var(--line); }
+.sf-woven { background-color: var(--wv-a, #1E2A4A);
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 2px, transparent 2px 6px), repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 2px, transparent 2px 6px),
+    radial-gradient(circle at 20% 15%, rgba(217,163,28,.28), transparent 38%); }
+.sf-card-img { aspect-ratio: 4/5; background: var(--paper2); overflow:hidden; position:relative; }
+.sf-card-img img { width:100%; height:100%; object-fit:cover; transition: transform .7s cubic-bezier(.2,.7,.2,1), opacity .4s; }
+.sf-card:hover .sf-card-img img.primary { transform: scale(1.04); }
+.sf-card-img img.second { position:absolute; inset:0; opacity:0; } .sf-card:hover .sf-card-img img.second { opacity:1; }
+.sf-skel { background: linear-gradient(90deg, var(--paper2), #efe8d8, var(--paper2)); background-size:200% 100%; animation: sf-sh 1.4s infinite linear; }
+@keyframes sf-sh { to { background-position: -200% 0; } }
+@keyframes sf-rise { from { opacity:0; transform: translateY(22px); } to { opacity:1; transform:none; } }
+.sf-rise { animation: sf-rise .8s cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { .sf-rise, .sf-skel { animation: none !important; } .sf-card-img img { transition: none; } }
+@media print { .sf .no-print { display:none !important; } }

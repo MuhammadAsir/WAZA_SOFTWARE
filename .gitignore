@@ -1,0 +1,15 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+*.log
+.vercel
+.supabase
+coverage
+playwright-report
+test-results
+*.dump
+*.sql.gz
+.DS_Store
+dist-e2e

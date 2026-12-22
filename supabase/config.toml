@@ -1,0 +1,10 @@
+project_id = "waza"
+
+# The AI assistant is called by signed-in staff only.
+[functions.ai-assistant]
+verify_jwt = true
+
+# The storefront function receives browser checkout calls and payment-gateway callbacks (no Supabase JWT).
+# Staff-only routes inside it verify the caller's JWT themselves.
+[functions.storefront]
+verify_jwt = false
